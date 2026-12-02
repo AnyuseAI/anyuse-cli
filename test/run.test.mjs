@@ -19,9 +19,13 @@ async function fixture(t, respond = req => req.url === "/v1/quotes"
   const dir = await mkdtemp(join(tmpdir(), "anyuse-run-"));
   const requests = [];
   const server = http.createServer(async (req, res) => {
-    let text = "";
-    for await (const chunk of req) text += chunk;
-    const request = { url: req.url, method: req.method, headers: req.headers, body: text ? JSON.parse(text) : undefined };
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const data = Buffer.concat(chunks);
+    const body = req.headers["content-type"] === "application/octet-stream"
+      ? data
+      : data.length ? JSON.parse(data.toString()) : undefined;
+    const request = { url: req.url, method: req.method, headers: req.headers, body };
     requests.push(request);
     const response = respond(request);
     if (response === null) { res.destroy(); return; }
@@ -220,4 +224,20 @@ test("saved Jina quote can use its disclosed hold and replay the same omitted am
   }
   await assert.rejects(f.cli(["run", "--quote", "other", "--no-input"]), failed("invalid_amount"));
   assert.equal(f.requests.length, 3);
+});
+
+test("im upload-avatar submits the original bytes once and rejects oversized files locally", async t => {
+  const f = await fixture(t, () => [200, { avatar_url: "https://assets.anyuse.app/im/avatars/test/avatar.png" }]);
+  const bytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 255]);
+  const file = join(f.dir, "my image.png");
+  await writeFile(file, bytes);
+  const { stdout } = await f.cli(["im", "upload-avatar", file]);
+  assert.match(JSON.parse(stdout).avatar_url, /^https:/);
+  assert.equal(f.requests[0].url, "/v1/im/connection/avatar");
+  assert.equal(f.requests[0].method, "PUT");
+  assert.equal(f.requests[0].headers.authorization, "Bearer test-key");
+  assert.deepEqual(f.requests[0].body, bytes);
+  await writeFile(file, Buffer.alloc(5 * 1024 * 1024 + 1));
+  await assert.rejects(f.cli(["im", "upload-avatar", file]), /5 MiB/);
+  assert.equal(f.requests.length, 1);
 });

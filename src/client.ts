@@ -135,17 +135,17 @@ export class Client {
     const headers: Record<string, string> = { Accept: "application/json" };
     if (this.key) headers.Authorization = `Bearer ${this.key}`;
     if (options.body !== undefined)
-      headers["Content-Type"] = "application/json";
+      headers["Content-Type"] = options.body instanceof Blob ? "application/octet-stream" : "application/json";
     if (options.idempotencyKey)
       headers["Idempotency-Key"] = options.idempotencyKey;
     const response = await fetch(new URL(path, this.base), {
       method: options.method || "GET",
       headers,
       body:
-        options.body === undefined ? undefined : JSON.stringify(options.body),
+        options.body instanceof Blob ? options.body : options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal
         ? AbortSignal.any([options.signal, AbortSignal.timeout(20_000)])
-        : AbortSignal.timeout(20_000),
+        : AbortSignal.timeout(options.body instanceof Blob ? 90_000 : 20_000),
       redirect: "error",
     });
     if (response.status === 204) return undefined as T;

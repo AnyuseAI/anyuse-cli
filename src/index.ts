@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import metadata from "../package.json" with { type: "json" };
 import { parseArgs } from "node:util";
-import { readFile } from "node:fs/promises";
+import { openAsBlob } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { APIError, Client, waitForExecution } from "./client.js";
 import { authorizeQuote, budget, configure, configuredMaxCost } from "./budget.js";
@@ -12,6 +13,7 @@ const help = `anyuse — give your agent access to external capabilities
   anyuse capabilities search [query]
   anyuse capabilities inspect <operation>
   anyuse auth status
+  anyuse im upload-avatar <JPEG-or-PNG-file>
   anyuse quote <operation> --input '{"keyword":"咖啡"}'
   anyuse run <operation> --input @input.json [--max-cost <USD>] [--wait]
   anyuse run search.jina.web --input '{"query":"coffee"}' --wait
@@ -92,7 +94,15 @@ async function main() {
       `/v1/capabilities/${encodeURIComponent(argument)}`,
       { public: true },
     );
-  else if (command === "auth" && action === "status")
+  else if (command === "im" && action === "upload-avatar") {
+    if (positionals.length !== 3 || !argument)
+      throw new Error("Use anyuse im upload-avatar <JPEG-or-PNG-file>");
+    const info = await stat(argument);
+    if (!info.isFile() || info.size === 0 || info.size > 5 * 1024 * 1024)
+      throw new Error("Choose a nonempty JPEG or PNG file up to 5 MiB");
+    const image = await openAsBlob(argument);
+    result = await client.request("/v1/im/connection/avatar", { method: "PUT", body: image });
+  } else if (command === "auth" && action === "status")
     result = await client.request("/v1/me");
   else if (command === "quote" && action) {
     result = await client.request("/v1/quotes", {

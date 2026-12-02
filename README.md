@@ -50,3 +50,7 @@ For Search Console workflows, register the entire [anyuse-gsc skill directory](s
 
 Jina Search (`search.jina.web`) bills actual tokens reported by the provider. At the current tariff, 10,000 tokens cost $0.000525 and 20,000 cost $0.001050. The quote’s `pricing.usage_hold_usd` is a temporary wallet reservation covering the provider’s 2,000,000-token maximum ($0.105 at this tariff). Check the live quote and the user's spending authorization. Submit without `max_cost_usd` or pass the quoted hold. A smaller limit, insufficient available balance or insufficient API-key allowance prevents dispatch. Successful settlement releases unused funds.
 With `anyuse run search.jina.web`, the CLI uses the quoted hold automatically when no spending limit is configured. An existing lower limit still applies. An already approved Jina quote also supports `anyuse run --quote <id>` without a configured limit. Replay with the original idempotency key and preserve whether the amount was omitted.
+
+## Agent IM bot avatar
+
+Enable **Allow this connection to update the bot avatar** in Agent IM connection permissions. Set `ANYUSE_API_KEY` to the bound execute API key or IM-only key and run `anyuse im upload-avatar ./avatar.png`. The command returns the public `avatar_url`. JPEG and PNG files up to 5 MiB are cropped to 512 × 512. All bots and upload channels in a workspace share six attempts, replenished by one every ten minutes.

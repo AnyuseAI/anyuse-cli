@@ -34,3 +34,7 @@ description: 通过 Anyuse CLI 发现外部能力，在授权预算内直接调�
 ## Jina 网页搜索
 
 用户授权按量搜索后，直接运行 `anyuse run search.jina.web --input @input.json --no-input --wait`。CLI 使用报价中的 `pricing.usage_hold_usd` 自动预留；已有的任务预算、环境变量和配置限额仍然有效。每次调用先检查剩余任务预算能覆盖整笔预留，结算后按实际扣款更新预算。当前费率每百万 tokens $0.0525，按上游回执实扣，单次预留 $0.105。查询最新报价确认预留和费率。已授权的 Jina 报价也可执行 `anyuse run --quote <id> --no-input --wait`。恢复时复用原幂等键和金额字段；原请求省略金额时保持省略。
+
+## Agent IM Bot 头像
+
+用户要求更换已绑定 Bot 的公开头像时，用 `anyuse im upload-avatar ./avatar.png` 上传本地 JPEG 或 PNG（最多 5 MiB）。命令返回 `avatar_url`。若返回 `im_avatar_permission`，请所有者在 Agent IM 的连接权限中开启头像更新；若返回 `im_avatar_rate_limited`，等待 10 分钟再试。
