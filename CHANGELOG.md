@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-03
+
+新增 `anyuse im upload-avatar <文件>`。获授权的 Agent IM 连接可上传最大 5 MiB 的 JPEG 或 PNG，为绑定的 Bot 更新头像，命令返回公开头像地址。
+
 ## 0.1.4 — 2026-11-30
 
 npm 包页面默认展示英文使用说明，包内中文指南见 [GUIDE.zh-CN.md](GUIDE.zh-CN.md)。
