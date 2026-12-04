@@ -28,8 +28,12 @@
     "anyuse",
     "cli",
     "agents",
-    "api"
+    "api",
+    "pi-package"
   ],
+  "pi": {
+    "skills": ["./skills"]
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

@@ -35,6 +35,8 @@ GitHub 目前没有独立可执行文件 Release。
    npm exec --offline -- anyuse --help
    ```
 
+6. 公共 registry 验收通过后，将实际版本和用户可见改动同步到官网更新日志。涉及 Pi Skill 时，核对 Pi 目录的包详情页、Skill 标签和官网链接。
+
 ## 独立可执行文件
 
 [二进制工作流](.github/workflows/binaries.yml) 使用 `.bun-version` 指定的 Bun，为 macOS、Linux 和 Windows 构建 7 个目标，运行对应测试并上传临时 Actions artifact。构建与测试命令见[参与开发](CONTRIBUTING.md)。

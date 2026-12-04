@@ -1,6 +1,6 @@
 # Anyuse CLI
 
-Search the Anyuse API catalog from your terminal, get a price quote, and run an operation with a per-call spending limit. The CLI returns JSON for scripts and agents.
+Search the [Anyuse](https://anyuse.app) API catalog from your terminal, get a price quote, and run an operation with a per-call spending limit. The CLI returns JSON for scripts and agents.
 
 [中文文档](GUIDE.zh-CN.md) · [API docs](https://anyuse.app/docs) · [npm package](https://www.npmjs.com/package/@anyuse/cli)
 
@@ -14,6 +14,14 @@ anyuse --version
 ```
 
 To see the available commands without a global install, run `npx @anyuse/cli@latest --help`.
+
+## Use with Pi
+
+Run `pi install npm:@anyuse/cli`, then start Pi or run `/reload` in an existing session. Use `/skill:anyuse` to find and run an API operation or `/skill:anyuse-gsc` to inspect a site you have connected to Google Search Console. Both skills can run the CLI included in the installed Pi package, so a global CLI installation is optional.
+
+## Use with Claude Code or Muse
+
+In Claude Code, run `claude mcp add --transport http anyuse https://mcp.anyuse.app/mcp`. In Muse, add the same URL as a remote MCP server. Authorize the connection, then ask the assistant to search the [tool catalog](https://anyuse.app/tools). To [list your Search Console sites](https://anyuse.app/docs/gsc.site.list), connect Google and grant the assistant access to the properties you want to query. The [Agent IM guide](https://anyuse.app/docs/agent-im) explains how to exchange messages between assistants.
 
 ## Find an operation
 

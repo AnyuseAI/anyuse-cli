@@ -5,6 +5,8 @@ description: 通过 Anyuse 分析已授权站点的 Google 自然搜索表现，
 
 # Google Search Console
 
+通过 Pi 安装时，使用包内同版本的 CLI。相对于本 SKILL.md 所在目录解析 `../../dist/index.js` 的绝对路径，用 `node "<解析出的绝对路径>"` 代替下文命令开头的 `anyuse`，保留任务的工作目录。
+
 用 `anyuse capabilities search gsc` 查看当前环境开放的操作，用 `anyuse capabilities inspect <operation>` 读取输入、价格、限制。当前目录没有所需操作时，说明该环境的可用范围。CLI 使用 Anyuse 身份。用户在浏览器的 Anyuse「连接」页向 Google 授权，再给当前 API key 或 MCP 客户端选择站点和读写级别。凭证只在对应授权页面输入。
 
 符合资格的工作区使用 GSC 按次费用为零。真实充值到账后自动解锁，也可由管理员单独开通。若返回 `gsc_recharge_required`，引导用户充值或联系管理员；`gsc_access_disabled` 和 `payment_review_required` 需要管理员处理。当前报价为零且 `requires_budget=false` 时可传 `--max-cost 0`，依然遵守站点委托和配额。同一工作区最多并行 4 个 GSC 调用。

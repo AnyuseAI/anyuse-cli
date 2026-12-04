@@ -5,7 +5,9 @@ description: 通过 Anyuse CLI 发现外部能力，在授权预算内直接调�
 
 # Anyuse
 
-使用 `npm install -g @anyuse/cli@latest` 安装或更新稳定版，然后运行 `anyuse --version` 查看版本。
+通过 Pi 安装时，使用包内同版本的 CLI。相对于本 SKILL.md 所在目录解析 `../../dist/index.js` 的绝对路径，用 `node "<解析出的绝对路径>"` 代替下文命令开头的 `anyuse`，保留任务的工作目录。
+
+独立安装 CLI 时，使用 `npm install -g @anyuse/cli@latest` 安装或更新稳定版，然后运行 `anyuse --version` 查看版本。
 
 连接由 `ANYUSE_API_URL` 和 `ANYUSE_API_KEY` 提供；不要把 Key 写进聊天、命令参数或任务记录。默认 API origin 为 `https://api.anyuse.app`，CLI 自动使用 `/v1` 路径。本地调试显式设置 `ANYUSE_API_URL=http://127.0.0.1:8080`。
 
