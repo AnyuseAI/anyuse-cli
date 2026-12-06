@@ -17,7 +17,7 @@ To see the available commands without a global install, run `npx @anyuse/cli@lat
 
 ## Use with Pi
 
-Run `pi install npm:@anyuse/cli`, then start Pi or run `/reload` in an existing session. Use `/skill:anyuse` to find and run an API operation or `/skill:anyuse-gsc` to inspect a site you have connected to Google Search Console. Both skills can run the CLI included in the installed Pi package, so a global CLI installation is optional.
+Install the [Anyuse Pi package](https://pi.dev/packages/@anyuse/cli) with `pi install npm:@anyuse/cli`, then start Pi or run `/reload` in an existing session. Use `/skill:anyuse` to find and run an API operation or `/skill:anyuse-gsc` to inspect a site you have connected to Google Search Console. Both skills can run the CLI included in the installed Pi package, so a global CLI installation is optional.
 
 ## Use with Claude Code or Muse
 

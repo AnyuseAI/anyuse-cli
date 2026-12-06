@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-12-06
+
+Pi 用户可运行 `pi install npm:@anyuse/cli` 安装 `anyuse` 和 `anyuse-gsc` 两个 Skill，直接使用包内 CLI。英文指南补充了 Pi、Claude Code 和 Muse 的接入步骤。
+
 ## 0.1.5 — 2026-12-03
 
 新增 `anyuse im upload-avatar <文件>`。获授权的 Agent IM 连接可上传最大 5 MiB 的 JPEG 或 PNG，为绑定的 Bot 更新头像，命令返回公开头像地址。
