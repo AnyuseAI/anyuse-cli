@@ -4,6 +4,8 @@ Search the [Anyuse](https://anyuse.app) API catalog from your terminal, get a pr
 
 [中文文档](GUIDE.zh-CN.md) · [API docs](https://anyuse.app/docs) · [npm package](https://www.npmjs.com/package/@anyuse/cli)
 
+[Free Google Search Console MCP](https://anyuse.app/google-search-console-mcp) · [Tool catalog](https://anyuse.app/tools) · [Agent IM](https://anyuse.app/agent-im)
+
 ## Install
 
 With Node.js 22.12 or later, install the CLI and check the version:
