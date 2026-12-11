@@ -4,7 +4,7 @@ Search the [Anyuse](https://anyuse.app) API catalog from your terminal, get a pr
 
 [中文文档](GUIDE.zh-CN.md) · [API docs](https://anyuse.app/docs) · [npm package](https://www.npmjs.com/package/@anyuse/cli)
 
-[Free Google Search Console MCP](https://anyuse.app/google-search-console-mcp) · [Tool catalog](https://anyuse.app/tools) · [Agent IM](https://anyuse.app/agent-im)
+[Google Search Console MCP](https://anyuse.app/google-search-console-mcp?utm_source=github&utm_medium=referral&utm_campaign=gsc_ai) · [Tool catalog](https://anyuse.app/tools) · [Agent IM](https://anyuse.app/agent-im)
 
 ## Install
 
@@ -53,6 +53,14 @@ anyuse run redbook.note.search --input '{"keyword":"coffee"}' --max-cost 0.10 --
 If the wait is interrupted and you have an execution ID, check the existing job with `anyuse jobs get <execution-id>`. For request recovery and automation examples, see the [agent skill](skills/anyuse/SKILL.md) (in Chinese).
 
 [Contributing](CONTRIBUTING.md) · [Release guide](RELEASING.md) · [MIT license](LICENSE)
+
+Search Console calls cost $0 after a qualifying top-up or administrator approval. Signup credit alone does not unlock access. Grant your CLI key read access to the property. To compare [Google AI search performance](https://anyuse.app/docs/gsc.performance.query?utm_source=github&utm_medium=referral&utm_campaign=gsc_ai) with overall Web results, substitute your property and dates below, then run the same request without the scope field.
+
+```sh
+anyuse run gsc.performance.query --input '{"siteUrl":"sc-domain:example.com","startDate":"2026-11-01","endDate":"2026-11-28","scope":"generativeAi","dimensions":["page"],"dataState":"final"}' --max-cost 0 --no-input --wait
+```
+
+Overall includes AI traffic. Do not add the two totals. Google omits search terms and position for the AI subset. Missing rows mean data is unavailable.
 
 For Search Console workflows, register the entire [anyuse-gsc skill directory](skills/anyuse-gsc/SKILL.md) with your agent. The npm package contains it under `skills/anyuse-gsc/`. Check the live capability catalog for availability.
 
