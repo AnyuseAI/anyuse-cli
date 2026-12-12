@@ -64,6 +64,8 @@ Overall includes AI traffic. Do not add the two totals. Google omits search term
 
 For Search Console workflows, register the entire [anyuse-gsc skill directory](skills/anyuse-gsc/SKILL.md) with your agent. The npm package contains it under `skills/anyuse-gsc/`. Check the live capability catalog for availability.
 
+Direct GSC runs such as `anyuse run gsc.site.list --input '{}'` need no configured budget when the server confirms a fixed zero price. If the price changes, an unbudgeted run stops.
+
 ### Jina Search billing
 
 Jina Search (`search.jina.web`) bills actual tokens reported by the provider. At the current tariff, 10,000 tokens cost $0.000525 and 20,000 cost $0.001050. The quote’s `pricing.usage_hold_usd` is a temporary wallet reservation covering the provider’s 2,000,000-token maximum ($0.105 at this tariff). Check the live quote and the user's spending authorization. Submit without `max_cost_usd` or pass the quoted hold. A smaller limit, insufficient available balance or insufficient API-key allowance prevents dispatch. Successful settlement releases unused funds.
