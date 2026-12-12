@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 — 2026-12-12
+
+- 未设置预算时，CLI 可以直接运行 GSC 操作。服务端确认按次固定价为零后，CLI 提交零美元上限。报价为正、缺少价格或计费方式、或按用量结算时，未设置预算的调用会在提交前停止。
+- GSC 指南补充工作区开通条件、Google AI 搜索表现与整体 Web 搜索的比较方法，以及 Search Console 工具和 Agent IM 的入口。
+
 ## 0.1.6 — 2026-12-06
 
 Pi 用户可运行 `pi install npm:@anyuse/cli` 安装 `anyuse` 和 `anyuse-gsc` 两个 Skill，直接使用包内 CLI。英文指南补充了 Pi、Claude Code 和 Muse 的接入步骤。
