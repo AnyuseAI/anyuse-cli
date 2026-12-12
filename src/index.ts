@@ -34,7 +34,7 @@ const help = `anyuse — give your agent access to external capabilities
 --api-url <URL> overrides the API address for this command.
 Environment: ANYUSE_API_URL, ANYUSE_API_KEY, ANYUSE_MAX_COST, ANYUSE_CONFIG_FILE.
 --input accepts JSON or @file.json. Budget precedence: --max-cost > env > config.
-run automatically quotes and executes within budget. For a saved Jina Search quote, omit --max-cost to use its hold. Other saved quotes require a maximum.
+run automatically quotes and executes within budget. Direct GSC runs can submit a confirmed free quote with a zero maximum. For a saved Jina Search quote, omit --max-cost to use its hold. Other saved quotes require a maximum.
 Over budget: asks once in a terminal; --no-input or non-interactive use fails instead.
 Command responses are JSON; help and version are plain text.
 Jina Search bills actual tokens and automatically uses the quoted wallet hold when no limit is set.
@@ -115,8 +115,8 @@ async function main() {
       throw new Error("Use run <operation> --input <JSON|@file> or run --quote <id>; do not combine them");
     const waitSeconds = values.wait ? timeout(values.timeout!) : 0;
     const configured = await configuredMaxCost(values["max-cost"]);
-    const allowQuotedHold = !action || action === "search.jina.web";
-    const limit = !allowQuotedHold || configured !== undefined ? budget(configured) : undefined;
+    const canQuoteWithoutBudget = !action || action === "search.jina.web" || action.startsWith("gsc.");
+    const limit = configured !== undefined || !canQuoteWithoutBudget ? budget(configured) : undefined;
     const key = values["idempotency-key"] ?? randomUUID();
     if (!key.trim() || Buffer.byteLength(key) > 128)
       throw new Error("--idempotency-key must be 1–128 bytes");
@@ -127,10 +127,7 @@ async function main() {
         method: "POST",
         body: { operation: action, input: await input(values.input) },
       });
-      const quoted = response as { pricing?: { usage_hold_usd?: string }; price_usd?: string; requires_budget?: boolean };
-      const hold = quoted?.requires_budget === false && quoted.pricing?.usage_hold_usd === quoted.price_usd
-        ? quoted.price_usd : undefined;
-      const authorized = await authorizeQuote(response, limit ?? budget(hold), !!values["no-input"]);
+      const authorized = await authorizeQuote(response, action, limit, !!values["no-input"]);
       quoteID = authorized.quote.id;
       maxCost = authorized.maxCost;
     }

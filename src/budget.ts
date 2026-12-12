@@ -55,14 +55,20 @@ export function budget(value?: string) {
   return { value, micros: money(value) };
 }
 
-export type Quote = { id: string; price_usd: string; requires_budget: boolean; pricing?: { usage_hold_usd?: string } };
+export type Quote = { id: string; price_usd: string; requires_budget: boolean; pricing?: { meter?: string; usage_hold_usd?: string } };
 
-export async function authorizeQuote(raw: unknown, limit: ReturnType<typeof budget>, noInput: boolean) {
+export async function authorizeQuote(raw: unknown, operation: string, limit: ReturnType<typeof budget> | undefined, noInput: boolean) {
   const quote = raw as Quote;
   if (!quote || typeof quote.id !== "string" || !quote.id ||
       typeof quote.price_usd !== "string" || typeof quote.requires_budget !== "boolean")
     throw new Error("Invalid quote response; no execution submitted");
   const price = money(quote.price_usd);
+  if (!limit) {
+    if (operation.startsWith("gsc.") && !quote.requires_budget && price === 0n && quote.pricing?.meter === "request")
+      return { quote, maxCost: "0" };
+    const hold = quote.pricing?.usage_hold_usd;
+    limit = budget(operation === "search.jina.web" && !quote.requires_budget && hold === quote.price_usd ? hold : undefined);
+  }
   if (quote.requires_budget && limit.micros === 0n)
     throw new APIError("budget_required", "This operation requires a positive budget; price_usd=0 is not a free price. Set --max-cost <USD>. No execution submitted.", 400);
   if (price <= limit.micros) return { quote, maxCost: limit.value };

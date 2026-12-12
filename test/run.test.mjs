@@ -120,6 +120,29 @@ test("free fixed-price operation accepts an explicit zero budget", async t => {
   assert.equal(f.requests.at(-1).body.max_cost_usd, "0");
 });
 
+test("GSC without a configured budget sends an explicit zero only for a fixed free quote", async t => {
+  const free = { ...fixedQuote, price_usd: "0.000000", pricing: { meter: "request" } };
+  let quote = free;
+  const f = await fixture(t, req => [200, req.url === "/v1/quotes" ? quote : { id: "free" }]);
+  const args = ["run", "gsc.site.list", "--input", "{}", "--no-input"];
+  await f.cli(args);
+  assert.deepEqual(f.requests.map(r => r.url), ["/v1/quotes", "/v1/executions"]);
+  assert.equal(f.requests[1].body.max_cost_usd, "0");
+
+  for (const changes of [
+    { price_usd: "0.000001" },
+    { requires_budget: true },
+    { pricing: undefined },
+    { pricing: { meter: "upstream_nano_usd", usage_hold_usd: "0.000000" } },
+  ]) {
+    quote = { ...free, ...changes };
+    await assert.rejects(f.cli(args), failed("budget_required"));
+  }
+  quote = { ...free, price_usd: undefined };
+  await assert.rejects(f.cli(args), failed("client_error"));
+  assert.equal(f.requests.filter(r => r.url === "/v1/executions").length, 1);
+});
+
 test("invalid budgets and ambiguous run arguments fail before network access", async t => {
   const f = await fixture(t);
   for (const amount of ["-1", "NaN", "1e3", "", "0.0000001", "1000000000", "01", " 1"]) {
