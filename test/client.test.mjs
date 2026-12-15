@@ -450,3 +450,18 @@ test('CLI exhausted SSE wait queries the original execution once and reports its
   });
   assert.deepEqual(requests, ['POST /v1/executions', 'GET /v1/executions/stream-job/events', 'GET /v1/executions/stream-job']);
 });
+
+test("identifies CLI requests and event streams with the package version", async (t) => {
+  const { default: pkg } = await import("../package.json", { with: { type: "json" } });
+  const agents = [];
+  const server = http.createServer((req, res) => {
+    agents.push(req.headers["user-agent"]);
+    res.end(req.headers.accept === "text/event-stream" ? 'data: {"type":"done"}\n\n' : "{}");
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const client = new Client(`http://127.0.0.1:${server.address().port}`, "test-key");
+  await client.request("/v1/me");
+  await client.events("job", () => {});
+  assert.deepEqual(agents, Array(2).fill(`anyuse-cli/${pkg.version}`));
+});

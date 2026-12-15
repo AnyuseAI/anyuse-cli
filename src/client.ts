@@ -1,3 +1,7 @@
+import metadata from "../package.json" with { type: "json" };
+
+const userAgent = `anyuse-cli/${metadata.version}`;
+
 export class APIError extends Error {
   constructor(
     public code: string,
@@ -51,6 +55,7 @@ export class Client {
           headers: {
             Authorization: `Bearer ${this.key}`,
             Accept: "text/event-stream",
+            "User-Agent": userAgent,
           },
           signal,
           redirect: "error",
@@ -132,7 +137,10 @@ export class Client {
         "Set ANYUSE_API_KEY before calling this command",
         401,
       );
-    const headers: Record<string, string> = { Accept: "application/json" };
+    const headers: Record<string, string> = {
+      Accept: "application/json",
+      "User-Agent": userAgent,
+    };
     if (this.key) headers.Authorization = `Bearer ${this.key}`;
     if (options.body !== undefined)
       headers["Content-Type"] = options.body instanceof Blob ? "application/octet-stream" : "application/json";
