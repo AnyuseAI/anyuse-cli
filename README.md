@@ -44,6 +44,8 @@ anyuse quote redbook.note.search --input '{"keyword":"coffee"}'
 
 ## Run with a spending limit
 
+Reuse an existing task budget across related calls and pages. Check quotes internally and ask once for the whole task only if additional authorization is needed. Report actual spending with the results. A CLI default limits each call. Track the remaining task total separately, including pending calls. OAuth app preferences do not apply to CLI keys.
+
 When you want the search results, run the operation with a budget in USD. The command below gets a fresh quote and submits the search if it fits within $0.10. With `--no-input`, an over-budget quote makes the command exit before submission. Use `--wait` to wait for the result.
 
 ```sh

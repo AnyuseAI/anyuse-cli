@@ -13,7 +13,7 @@ description: 通过 Anyuse CLI 发现外部能力，在授权预算内直接调�
 
 1. 用 `anyuse capabilities search <关键词>` 找能力；无结果时列出全部能力。
 2. 用 `anyuse capabilities inspect <operation>` 读取 schema、pricing 计费规则、模式和限制。模型能力读取 variants，每项具有独立 schema、示例和 pricing；用 input.model 选择模型，不为新模型拼接 operation 后缀。图像使用 image.any.generate，视频使用 video.any.generate。
-3. 确认任务在用户已授权的费用范围内。CLI 预算优先级为 `--max-cost` > `ANYUSE_MAX_COST` > `anyuse config set max-cost` 保存值。已有明确预算时不重复询问报价，不要求用户复制报价 ID；收费调用缺少授权时才询问预算，不自行设置或提高默认额度。
+3. 优先复用用户对本次任务或这类工作的已有授权，范围内直接运行，查询、详情和翻页不逐笔请示。CLI 预算优先级为 `--max-cost` > `ANYUSE_MAX_COST` > `anyuse config set max-cost` 保存值。在后台核价，只有授权缺失或不足时才一次询问整项任务的预算。用户只要估价时不执行。不要把余额或其他 OAuth 连接的自动消费设置套用到 CLI，也不要自行提高额度。完成后汇总实际费用。
 4. 直接执行 `anyuse run <operation> --input @input.json --max-cost <本次上限> --no-input --wait`。CLI 自动取得免费报价并在预算内提交。`budget_exceeded` 表示尚未提交执行，仅此时申请超出额度的费用授权；不得自行提高上限重试。`budget_required` 表示缺少适用预算，先取得授权。固定零价 GSC 可省略预算，CLI 核对报价后提交零上限。Jina 搜索可自动预留（见下文）。其他 `requires_budget=true` 的报价需要正数最高预算，`price_usd=0` 不代表免费；成功后按实际用量收费。不要在本地持有供应商凭证。
 5. 已获得任务 ID 时，用 `anyuse jobs get/wait <id>` 查询。sync/async 结束等待不会取消上游调用；stream 断线默认取消。
 
